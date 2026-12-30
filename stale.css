@@ -1,0 +1,48 @@
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .logo {
+    font-size: clamp(62px,18vw,90px);
+  }
+
+  .progress-wrap {
+    width: 100%;
+    flex: none;
+  }
+
+  .terminal-copy {
+    width: 100%;
+    margin-top: 24px;
+    font-size: 11px;
+  }
+
+  .terminal-sidecode {
+    right: 3%;
+    top: 38%;
+    width: 35%;
+    opacity: .22;
+  }
+
+  .boot-footer {
+    font-size: 7px;
+    letter-spacing: .04em;
+  }
+
+  .flower-stage {
+    width: 96vw;
+    height: min(76vh,560px);
+  }
+
+  .flower-caption {
+    top: 0;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *:before, *:after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
