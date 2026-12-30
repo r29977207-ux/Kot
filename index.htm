@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>SNOS — for you</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section class="boot-screen" id="bootScreen">
+      <div class="matrix" id="matrix"></div>
+      <div class="terminal-frame">
+        <div class="top-line">
+          <h1 class="logo" data-text="snos">snos</h1>
+          <div class="progress-wrap">
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-number" id="progressNumber">1%</span>
+          </div>
+        </div>
+        <div class="terminal-copy" id="terminalCopy"></div>
+        <div class="terminal-sidecode" id="sideCode"></div>
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+      </div>
+      <div class="boot-footer">
+        <span>SECURE CONNECTION</span>
+        <span>SNOS.EXE // INITIALIZING</span>
+        <span>00:00:00</span>
+      </div>
+    </section>
+
+    <section class="flower-screen" id="flowerScreen" hidden>
+      <div class="fall-layer" id="fallLayer"></div>
+      <div class="flower-aura"></div>
+
+      <div class="flower-stage">
+        <div class="flower-caption">for you <span>♡</span></div>
+
+        <svg class="lily" viewBox="0 0 600 560">
+          <defs>
+            <linearGradient id="petalA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff0fa"/>
+              <stop offset=".22" stop-color="#ff8bd4"/>
+              <stop offset=".58" stop-color="#f324a0"/>
+              <stop offset="1" stop-color="#760044"/>
+            </linearGradient>
+
+            <linearGradient id="petalB" x1="0" y1="0" x2=".8" y2="1">
+              <stop offset="0" stop-color="#ffd9f1"/>
+              <stop offset=".35" stop-color="#ff58bd"/>
+              <stop offset=".78" stop-color="#d90078"/>
+              <stop offset="1" stop-color="#4c0032"/>
+            </linearGradient>
+
+            <radialGradient id="heartGlow">
+              <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+              <stop offset=".35" stop-color="#ff64c4" stop-opacity=".65"/>
+              <stop offset="1" stop-color="#ff1493" stop-opacity="0"/>
+            </radialGradient>
+
+            <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="7" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+
+            <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="18"/>
+            </filter>
+          </defs>
+
+          <ellipse cx="300" cy="390" rx="150" ry="95"
+            fill="url(#heartGlow)" opacity=".5" filter="url(#softGlow)"/>
+
+          <g class="petals">
+            <path class="petal back p1"
+              d="M300 365 C225 275 178 145 244 75 C291 113 316 233 300 365Z"
+              fill="url(#petalB)"/>
+
+            <path class="petal back p2"
+              d="M302 365 C335 230 407 118 473 151 C472 235 382 330 302 365Z"
+              fill="url(#petalA)"/>
+
+            <path class="petal back p3"
+              d="M297 365 C178 310 78 230 103 164 C186 162 270 267 297 365Z"
+              fill="url(#petalA)"/>
+
+            <path class="petal front p4"
+              d="M300 365 C213 347 116 362 79 435 C157 495 255 445 300 365Z"
+              fill="url(#petalB)"/>
+
+            <path class="petal front p5"
+              d="M301 365 C278 456 289 520 347 535 C399 469 358 393 301 365Z"
+              fill="url(#petalA)"/>
+
+            <path class="petal front p6"
+              d="M302 365 C383 340 472 360 520 427 C461 492 359 449 302 365Z"
+              fill="url(#petalB)"/>
+
+            <path class="petal front p7"
+              d="M300 365 C255 258 260 135 302 48 C351 132 344 267 300 365Z"
+              fill="url(#petalA)"/>
+          </g>
+
+          <g class="veins" fill="none" stroke="#ffd7f1"
+             stroke-opacity=".65" stroke-width="2">
+            <path d="M300 365 Q265 218 244 75"/>
+            <path d="M300 365 Q389 227 473 151"/>
+            <path d="M300 365 Q194 242 103 164"/>
+            <path d="M300 365 Q187 394 79 435"/>
+            <path d="M301 365 Q321 455 347 535"/>
+            <path d="M302 365 Q416 386 520 427"/>
+            <path d="M300 365 Q310 187 302 48"/>
+          </g>
+
+          <g class="stamens" stroke-linecap="round">
+            <path d="M300 350 Q278 245 250 218"
+              stroke="#f9b4d9" stroke-width="5" fill="none"/>
+            <path d="M304 350 Q310 230 334 202"
+              stroke="#f9b4d9" stroke-width="5" fill="none"/>
+            <path d="M297 350 Q258 276 220 270"
+              stroke="#f9b4d9" stroke-width="4" fill="none"/>
+            <path d="M306 350 Q348 268 379 257"
+              stroke="#f9b4d9" stroke-width="4" fill="none"/>
+
+            <g fill="#ffbf43" stroke="#ffdf8c" stroke-width="2">
+              <ellipse cx="248" cy="215" rx="8" ry="15" transform="rotate(-28 248 215)"/>
+              <ellipse cx="336" cy="198" rx="8" ry="15" transform="rotate(24 336 198)"/>
+              <ellipse cx="217" cy="267" rx="7" ry="13" transform="rotate(-55 217 267)"/>
+              <ellipse cx="382" cy="254" rx="7" ry="13" transform="rotate(55 382 254)"/>
+            </g>
+          </g>
+
+          <g class="sparkles" fill="#fff">
+            <circle cx="190" cy="200" r="3"/>
+            <circle cx="420" cy="300" r="2.5"/>
+            <circle cx="270" cy="115" r="2"/>
+            <circle cx="365" cy="430" r="2.5"/>
+            <circle cx="145" cy="390" r="2"/>
+            <circle cx="450" cy="180" r="2"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
